@@ -299,4 +299,14 @@ Verify:
 chronyc sources	 	 	 	 	 					
 ```
 # 3- Installation of Openstack Components
-			
+
+a- Install Basic OpenStack Packages
+
+```
+sudo su										
+apt install software-properties-common										
+add-apt-repository cloud-archive:pike										
+apt update && apt dist-upgrade										
+reboot										
+apt install python-openstackclient
+```
