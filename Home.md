@@ -24,7 +24,7 @@ iface eth1 inet static
   dns-nameservers 8.8.8.8
 ```
 
-- Internet Network : 
+- Internet Network (For Controller and Compute Node): 
 
 ```
 auto eth2
@@ -72,4 +72,16 @@ echo "configfs" >> /etc/modules
 update-initramfs -u
 systemctl daemon-reload
 ```
-f- 
+f- On storage Nodes run following commands as superuser:
+
+```
+apt update -y
+apt upgrade -y
+apt install -y python python-simplejson glances
+apt install -y lvm2 thin-provisioning-tools
+pvcreate /dev/sdc
+vgcreate cinder-volumes /dev/sdc
+echo "configfs" >> /etc/modules
+update-initramfs -u
+systemctl daemon-reload
+```
