@@ -6,15 +6,15 @@ Welcome to the InstallingOpenstackManually wiki!
 
 2- Prep of Nodes:
 
-- Configuration of Network interfaces :
+a- Configuration of Network interfaces :
 
-Management Network :
+- Management Network :
 
 Controller, Compute1, Storage1:
 auto eth0
 iface eth1 inet dhcp
 
-Provider Network : 
+- Provider Network : 
 
 Controller:
 auto eth1
@@ -28,7 +28,7 @@ Compute1:
 Storage1:
 
 
-Internet Network : 
+- Internet Network : 
 
 Controller:
 auto eth2
