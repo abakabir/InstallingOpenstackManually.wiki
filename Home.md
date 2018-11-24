@@ -5,9 +5,92 @@ Welcome to the InstallingOpenstackManually wiki!
 
 ![Infra](https://github.com/abbakabir/InstallingOpenstackManually/blob/master/multinode1.png)
 
+HW Config:
+
+- System
 ```
-Network Environment:		
-				 		
+Controller:
+Virtual	      Recommended  Actual						
+VCPU (cores)	 1-2+	     2
+RAM	         4+ GB	     6						
+Primary Disk	 10+ GB	     20	
+```
+
+```
+Compute1:
+Virtual	      Recommended  Actual						
+VCPU (cores)	 1-2+	     2
+RAM	         4+ GB	     6						
+Primary Disk	 10+ GB	     20	
+```
+
+```
+Storage1:
+Virtual	      Recommended  Actual						
+VCPU (cores)	 1-2+	     2
+RAM	         4+ GB	     6						
+Primary Disk	 10+ GB	     20	
+```
+- Configure Adapter
+```
+VirtualBox Host-Only Network Ethernet Adapter #2	 
+IPv4 Addr: 10.0.0.1 
+IPv4 Net Mask: 255.255.255.0	
+DHCP Disabled	
+```
+```
+NAT   Network ProviderNetwork1										
+CIDR	203.0.113.0/24		         DHCP Disabled	
+```
+
+```
+NAT Network NatNetwork1										
+CIDR	10.10.10.0/24		DHCP Enabled	
+```
+
+```
+Network Interfaces										
+
+Interface: Adapter 1	  
+Network: Management	
+OS Name: eth0	      
+Config Type: static	      
+IP Addr: 10.0.0.11	
+Netmask: 255.255.255.0	
+Gateway: 10.0.0.1	    
+DNS Server: 8.8.8.8	     
+VirtualBox Network Name: Host Only Adapter #2	
+
+Interface: Adapter 2	  
+Network: Provider	
+OS Name: eth1	      
+Config Type: manual	      
+IP Addr: ---	
+Netmask: ---	
+Gateway: ---	    
+DNS Server: ---	     
+VirtualBox Network Name: NAT Network ProviderNetwork1
+Promiscuous Mode: Allow All	
+
+Interface: Adapter 3	  
+Network: Internet	
+OS Name: wlan0	      
+Config Type: NetworkManager	      
+IP Addr: DHCP	
+Netmask: DHCP	
+Gateway: DHCP	    
+DNS Server: DHCP	     
+VirtualBox Network Name: NAT Network NatNetwork1	
+```
+
+```
+Operating System										
+Name:  Ubuntu Server 16.04 LTS		
+```
+
+
+Network Environment:
+```				 		
 Network      Type	CIDR	        Gateway	       Default Interface					
 Management   Network	10.0.0.0/24	10.0.0.1	         eth0		
 Provider     Network	203.0.113.0/24	203.0.113.1      eth1
@@ -127,6 +210,16 @@ update-grub
 reboot 
 ```
 
+d- Verify network configuration:
+
+```
+ifconfig
+ip a
+ping -c 3 openstack.org	 	 	 	 	 					
+ping -c 3 compute1	 	 	 	 	 					
+ping -c 3 block1	 	 	 	 	 					
+```
+
 d- On controller run following commands as superuser:
 
 ```
@@ -157,11 +250,4 @@ vgcreate cinder-volumes /dev/sdc
 echo "configfs" >> /etc/modules
 update-initramfs -u
 systemctl daemon-reload
-```
-g- Verify network configuration:
-
-```
-ifconfig
-ip a
-ping
 ```
