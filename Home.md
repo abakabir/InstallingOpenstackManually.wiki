@@ -210,6 +210,20 @@ update-grub
 reboot 
 ```
 
+c- Configure 'sudo' access for user shaka	
+
+```
+sudo su	 	 	 	 	 					
+visudo	 	
+ 	 	 	 					
+add following line at the bottom of the file:	
+									
+shaka ALL=(ALL) NOPASSWD:ALL	 	 	 	 	 					
+
+save, exit and run sudo su again to test
+```
+
+
 d- Verify network configuration:
 
 ```
