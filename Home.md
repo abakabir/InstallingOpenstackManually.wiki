@@ -265,3 +265,37 @@ echo "configfs" >> /etc/modules
 update-initramfs -u
 systemctl daemon-reload
 ```
+g- Install and Configure Network Time Protocol
+
+```
+Install and Configure Components										
+sudo su	 	 	 	 	 					
+apt install chrony
+```
+
+- On NTP Server(Controller here) :
+```
+Edit /etc/chrony/chrony.conf:										
+set server to your Orgaznization's NTP Server, if you have one 
+set allow to 10.0.0.0/24	
+save and quit		
+```
+- On NTP Client(Compute and Storage Nodes here) :
+```
+Edit /etc/chrony/chrony.conf:										
+set server to controller								
+server controller iburst										
+comment out pool 2.debian.pool.ntp.org offline iburst line.			
+save and quit	
+```
+
+```
+Restart chrony service:										
+service chrony restart
+```
+
+```
+Verify:	
+chronyc sources	 	 	 	 	 					
+```
+				
