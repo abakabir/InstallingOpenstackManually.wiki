@@ -43,13 +43,33 @@ b- Setup /etc/hosts :
 10.0.0.100 deployment
 ```
 c- On Each Node, configure GRUB to enable standard Network Interface Names:
+
 Edit /etc/default/grub and modify :
 ```
 GRUB_CMDLINE_LINUX to “net.ifnames=0 biosdevname=0”
 ```
 Run as superuser : 
 ```
-update-grub 
+update-grub
+reboot 
 ```
 
+d- On controller run following commands as superuser:
 
+```
+apt update -y
+apt upgrade -y
+apt install -y python python-simplejson glances vim
+```
+
+e- On compute1 run following commands as superuser:
+
+```
+apt update -y
+apt upgrade -y
+apt install -y python python-simplejson glances
+echo "configfs" >> /etc/modules
+update-initramfs -u
+systemctl daemon-reload
+```
+f- 
