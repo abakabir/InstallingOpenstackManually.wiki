@@ -72,7 +72,7 @@ echo "configfs" >> /etc/modules
 update-initramfs -u
 systemctl daemon-reload
 ```
-f- On storage Nodes run following commands as superuser:
+f- On storage Nodes run following commands as superuser: (/dev/xdby already exist for disk to be use by cinder)
 
 ```
 apt update -y
@@ -84,4 +84,11 @@ vgcreate cinder-volumes /dev/sdc
 echo "configfs" >> /etc/modules
 update-initramfs -u
 systemctl daemon-reload
+```
+g- Verify network configuration:
+
+```
+ifconfig
+ip a
+ping
 ```
