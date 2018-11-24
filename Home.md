@@ -52,6 +52,30 @@ compute1        shaka	       openstack
 storage1        shaka	       openstack	
 ```
 
+```
+
+Default Ports								
+Description	                  Service	Port					
+Horizon Dashboard unencrypted	     HTTP	80					
+SSL Enabled Services	             HTTPS	443						
+Block Storage iSCSI target.   iSCSI Target	3260						
+Common SQL Database      	   MariaDB	3306						
+Message Broker (AMPQ traffic)	  RabbitMQ	5672						
+Block Storage Endpoints   	    Cinder	8776						
+Compute Endpoints	              Nova	8774						
+Compute API	                      Nova	8775						
+Compute API	                      Nova	8773						
+Compute VM consoles      	      Nova	5900-5999						
+Compute VNC Proxy (browsers)	      Nova	6080						
+Compute VNC Proxy (clients)  	      Nova	6081						
+Compute HTML5 console	              Nova	6082						
+Identity Service admin endpoint	  Keystone 	35357						
+Identity Service public endpoint  Keystone	5000						
+Image Service API	            Glance	9292						
+Image Service Registry	            Glance	9191						
+Networking Service	           Neutron	9696	
+```
+
 
 2- Prep of Nodes:
 
