@@ -300,7 +300,7 @@ chronyc sources
 ```
 # 3- Installation of Openstack Components
 
-a- Install Basic OpenStack Packages
+a- Install Basic OpenStack Packages on All Nodes
 
 ```
 sudo su										
