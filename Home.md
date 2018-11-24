@@ -18,25 +18,40 @@ Passwords:
 
 Description	                      Parameter	           Value		
 
-SQL Database 'root' Password	      MySQL_root	           openstack		
-'admin' User Password	              ADMIN_PASS	           openstack			
-Database password for Cinder	      CINDER_DBPASS        openstack			
-'cinder' User Password	              CINDER_PASS	   openstack		
-Database password for Horizon	      DASH_DBPASS	   openstack						
-'demo' User Password	              DEMO_PASS	           openstack						
-Database password for Glance	      GLANCE_DBPASS	   openstack						
-'glance' User Password	              GLANCE_PASS	   openstack				
-Database password for Keystone	      KEYSTONE_DBPASS	   openstack		
-Secret for metadata server	      METADATA_SECRET	   openstack			
-Database Password for Neutron	      NEUTRON_DBPASS	   openstack			
-'neutron' User Password	              NEUTRON_PASS	   openstack			
-Database Password for Nova	      NOVA_DBPASS	   openstack						
-'nova' User Password	              NOVA_PASS	           openstack						
-'placement' User Password	      PLACEMENT_PASS	   openstack						
-RabbitMQ Password for 'openstack'     RABBIT_PASS	   openstack	
+- SQL Database 'root' Password	      MySQL_root	           openstack		
+- 'admin' User Password	              ADMIN_PASS	           openstack			
+- Database password for Cinder	      CINDER_DBPASS        openstack			
+- 'cinder' User Password	              CINDER_PASS	   openstack		
+- Database password for Horizon	      DASH_DBPASS	   openstack						
+- 'demo' User Password	              DEMO_PASS	           openstack						
+- Database password for Glance	      GLANCE_DBPASS	   openstack						
+- 'glance' User Password	              GLANCE_PASS	   openstack				
+- Database password for Keystone	      KEYSTONE_DBPASS	   openstack		
+- Secret for metadata server	      METADATA_SECRET	   openstack			
+- Database Password for Neutron	      NEUTRON_DBPASS	   openstack			
+- 'neutron' User Password	      NEUTRON_PASS	   openstack			
+- Database Password for Nova	      NOVA_DBPASS	   openstack						
+- 'nova' User Password	              NOVA_PASS	           openstack						
+- 'placement' User Password	      PLACEMENT_PASS	   openstack						
+- RabbitMQ Password for 'openstack'   RABBIT_PASS	   openstack	
 ```
+
 ```
+Host Addresses				
+Name	        IPv4 Address	Netmask	        DNS Name server	
+controller	10.0.0.11	255.255.255.0	8.8.8.8	
+compute1 	10.0.0.31	255.255.255.0	8.8.8.8	
+storage1	        10.0.0.41	255.255.255.0	8.8.8.8
 ```
+
+```
+Host SSH Users				
+Host            Username      Password		
+controller	shaka	       openstack		
+compute1        shaka	       openstack	
+storage1        shaka	       openstack	
+```
+
 
 2- Prep of Nodes:
 
