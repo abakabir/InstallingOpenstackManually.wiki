@@ -11,8 +11,8 @@ a- Configuration of Network interfaces :
 - Management Network :
 
 Controller, Compute1, Storage1:
-auto eth0
-iface eth1 inet dhcp
+`auto eth0
+iface eth1 inet dhcp`
 
 - Provider Network : 
 
