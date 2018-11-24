@@ -2,7 +2,41 @@ Welcome to the InstallingOpenstackManually wiki!
 
 1- Infrastructure
 
+
 ![Infra](https://github.com/abbakabir/InstallingOpenstackManually/blob/master/multinode1.png)
+
+```
+Network Environment:		
+				 		
+Network      Type	CIDR	        Gateway	       Default Interface					
+Management   Network	10.0.0.0/24	10.0.0.1	         eth0		
+Provider     Network	203.0.113.0/24	203.0.113.1      eth1
+```
+
+```
+Passwords:			
+
+Description	                      Parameter	           Value		
+
+SQL Database 'root' Password	      MySQL_root	           openstack		
+'admin' User Password	              ADMIN_PASS	           openstack			
+Database password for Cinder	      CINDER_DBPASS        openstack			
+'cinder' User Password	              CINDER_PASS	   openstack		
+Database password for Horizon	      DASH_DBPASS	   openstack						
+'demo' User Password	              DEMO_PASS	           openstack						
+Database password for Glance	      GLANCE_DBPASS	   openstack						
+'glance' User Password	              GLANCE_PASS	   openstack				
+Database password for Keystone	      KEYSTONE_DBPASS	   openstack		
+Secret for metadata server	      METADATA_SECRET	   openstack			
+Database Password for Neutron	      NEUTRON_DBPASS	   openstack			
+'neutron' User Password	              NEUTRON_PASS	   openstack			
+Database Password for Nova	      NOVA_DBPASS	   openstack						
+'nova' User Password	              NOVA_PASS	           openstack						
+'placement' User Password	      PLACEMENT_PASS	   openstack						
+RabbitMQ Password for 'openstack'     RABBIT_PASS	   openstack	
+```
+```
+```
 
 2- Prep of Nodes:
 
