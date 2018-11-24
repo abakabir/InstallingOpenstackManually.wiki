@@ -310,3 +310,25 @@ apt update && apt dist-upgrade
 reboot										
 apt install python-openstackclient
 ```
+
+b- Install and Configure SQL Database - MariaDB on Controller
+
+c- Install and Configure Message Queue - RabbitMQ on Controller
+
+d- Install and Configure Memcached on Controller
+
+e- Install and Configure ETCD on Controller
+
+f- Install and Configure Keystone - Identity Management on Controller		
+
+g- Install and Configure Glance - Image Service on Controller
+
+h- Install and Configure Nova (Compute Service) on Controller and Compute1
+
+i- Install and Configure Neutron (Network Service) on Controller Node and Compute1
+
+j- Install and Configure Cinder - Block Storage Service on storage1 and Controller Nodes
+
+h- Install and Configure Horizon Dashboard on Controller
+
+			
