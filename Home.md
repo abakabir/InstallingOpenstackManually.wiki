@@ -1,6 +1,6 @@
 Welcome to the InstallingOpenstackManually wiki!
 
-1- Infrastructure
+# 1- Infrastructure
 
 
 ![Infra](https://github.com/abbakabir/InstallingOpenstackManually/blob/master/multinode1.png)
@@ -160,7 +160,7 @@ Networking Service	           Neutron	9696
 ```
 
 
-2- Prep of Nodes:
+# 2- Prep of Nodes:
 
 a- On controller, compute1 and storage1 set up /etc/network/interfaces:
 
@@ -298,4 +298,5 @@ service chrony restart
 Verify:	
 chronyc sources	 	 	 	 	 					
 ```
-				
+# 3- Installation of Openstack Components
+			
