@@ -312,6 +312,32 @@ apt install python-openstackclient
 
 b- Install and Configure SQL Database - MariaDB on Controller
 
+- Install and Configure Packages	
+```									
+sudo su	 	 	 	 	 					
+apt install mariadb-server python-pymysql	 	
+```
+
+- Create and edit MariaDB configuration file: /etc/mysql/mariadb.conf.d/99-openstack.cnf
+Put following 7 lines in the file:
+```								
+[mysqld]	
+bind-address = 10.0.0.11	
+default-storage-engine = innodb
+innodb_file_per_table = on
+max_connections = 4096
+collation-server = utf8_general_ci
+character-set-server = utf8
+```
+- Restart MariaDB service:
+```
+service mysql restart
+```
+- Secure the Database Service:
+```										
+mysql_secure_installation	 
+```
+
 c- Install and Configure Message Queue - RabbitMQ on Controller
 
 d- Install and Configure Memcached on Controller
