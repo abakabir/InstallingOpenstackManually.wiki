@@ -342,11 +342,11 @@ c- Install and Configure Message Queue - RabbitMQ on Controller
 
 - Install and Configure Packages:		
 
-```
+``` 
 sudo su	 	 	 	 	 					
-apt install rabbitmq-server ```
+apt install rabbitmq-server
+```
  	 	 	 					
-
 - Add openstack user:		
 
 ```
