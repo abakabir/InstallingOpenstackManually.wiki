@@ -40,12 +40,12 @@ DHCP Disabled
 ```
 ```
 NAT   Network ProviderNetwork1										
-CIDR	203.0.113.0/24		         DHCP Disabled	
+CIDR	203.0.113.0/24.                  DHCP Disabled
 ```
 
 ```
-NAT Network NatNetwork1										
-CIDR	10.10.10.0/24		DHCP Enabled	
+NAT        Network NatNetwork1
+CIDR	     10.10.10.0/24.              DHCP Enabled
 ```
 
 ```
