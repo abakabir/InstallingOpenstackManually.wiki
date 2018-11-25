@@ -39,13 +39,13 @@ IPv4 Net Mask: 255.255.255.0
 DHCP Disabled	
 ```
 ```
-NAT   Network ProviderNetwork1										
-CIDR	203.0.113.0/24.                  DHCP Disabled
+NAT      Network ProviderNetwork1										
+CIDR	      203.0.113.0/24                  DHCP Disabled
 ```
 
 ```
-NAT        Network NatNetwork1
-CIDR	     10.10.10.0/24.              DHCP Enabled
+NAT      Network NatNetwork1
+CIDR	     10.10.10.0/24                    DHCP Enabled
 ```
 
 ```
@@ -91,32 +91,32 @@ Name:  Ubuntu Server 16.04 LTS
 
 Network Environment:
 ```				 		
-Network      Type	CIDR	        Gateway	       Default Interface					
-Management   Network	10.0.0.0/24	10.0.0.1	         eth0		
+Network      Type	CIDR	        Gateway	       Default Interface	
+Management   Network	10.0.0.0/24	10.0.0.1	         eth0
 Provider     Network	203.0.113.0/24	203.0.113.1      eth1
 ```
 
 ```
-Passwords:			
+Passwords:
 
-Description	                      Parameter	           Value		
+Description	                      Parameter	           Value	
 
-- SQL Database 'root' Password	      MySQL_root	           openstack		
-- 'admin' User Password	              ADMIN_PASS	           openstack			
-- Database password for Cinder	      CINDER_DBPASS        openstack			
-- 'cinder' User Password	              CINDER_PASS	   openstack		
-- Database password for Horizon	      DASH_DBPASS	   openstack						
-- 'demo' User Password	              DEMO_PASS	           openstack						
-- Database password for Glance	      GLANCE_DBPASS	   openstack						
-- 'glance' User Password	              GLANCE_PASS	   openstack				
-- Database password for Keystone	      KEYSTONE_DBPASS	   openstack		
-- Secret for metadata server	      METADATA_SECRET	   openstack			
-- Database Password for Neutron	      NEUTRON_DBPASS	   openstack			
-- 'neutron' User Password	      NEUTRON_PASS	   openstack			
-- Database Password for Nova	      NOVA_DBPASS	   openstack						
-- 'nova' User Password	              NOVA_PASS	           openstack						
-- 'placement' User Password	      PLACEMENT_PASS	   openstack						
-- RabbitMQ Password for 'openstack'   RABBIT_PASS	   openstack	
+- SQL Database 'root' Password	      MySQL_root	           openstack
+- 'admin' User Password	              ADMIN_PASS	           openstack
+- Database password for Cinder	      CINDER_DBPASS        openstack
+- 'cinder' User Password	              CINDER_PASS	   openstack
+- Database password for Horizon	      DASH_DBPASS	   openstack
+- 'demo' User Password	              DEMO_PASS	           openstack
+- Database password for Glance	      GLANCE_DBPASS	   openstack
+- 'glance' User Password	              GLANCE_PASS	   openstack
+- Database password for Keystone	      KEYSTONE_DBPASS	   openstack
+- Secret for metadata server	      METADATA_SECRET	   openstack
+- Database Password for Neutron	      NEUTRON_DBPASS	   openstack
+- 'neutron' User Password	      NEUTRON_PASS	   openstack
+- Database Password for Nova	      NOVA_DBPASS	   openstack
+- 'nova' User Password	              NOVA_PASS	           openstack
+- 'placement' User Password	      PLACEMENT_PASS	   openstack
+- RabbitMQ Password for 'openstack'   RABBIT_PASS	   openstack
 ```
 
 ```
