@@ -360,7 +360,96 @@ rabbitmqctl set_permissions openstack ".*" ".*" ".*"
 
 d- Install and Configure Memcached on Controller
 
+Install and Configure Packages:		
+
+```								
+sudo su	 	 	 	 	 					
+apt install memcached python-memcache	
+```
+ 	 	 	 	 					
+Edit /etc/memcached.conf to define IP address:
+
+```
+-l 10.0.0.11
+```					
+									
+Restart Memcached Service:										
+
+```
+service memcached restart	 	 
+```
+
 e- Install and Configure ETCD on Controller
+
+Create etcd User and directories:	
+									
+```
+sudo su	 	 	 	 	 	 				
+groupadd --system etcd	 	 	 	 	 	 				
+useradd --home-dir "/var/lib/etcd" --system --shell /bin/false -g etcd etcd 				
+mkdir -p /etc/etcd		
+chown etcd:etcd /etc/etcd
+mkdir -p /var/lib/etcd
+chown etcd:etcd /var/lib/etcd
+```
+Download and install etcd tarball	
+		
+```							
+ETCD_VER=v3.2.7
+rm -rf /tmp/etcd && mkdir -p /tmp/etcd 	 
+curl -L https://github.com/coreos/etcd/releases/download/${ETCD_VER}/etcd-${ETCD_VER}-linux-amd64.tar.gz -o /tmp/etcd-${ETCD_VER}-linux-amd64.tar.gz	
+tar xzvf /tmp/etcd-${ETCD_VER}-linux-amd64.tar.gz -C /tmp/etcd --strip-components=1
+cp /tmp/etcd/etcd /usr/bin/etcd
+cp /tmp/etcd/etcdctl /usr/bin/etcdctl
+```
+
+Create and edit the /etc/etcd/etcd.conf.yml file	
+```
+vim /etc/etcd/etcd.conf.yml
+```
+and put following 9 lines in it:	
+
+```
+name: controller	 
+data-dir: /var/lib/etcd	
+initial-cluster-state: 'new'
+initial-cluster-token: 'etcd-cluster-01'		
+initial-cluster: controller=http://10.0.0.11:2380
+initial-advertise-peer-urls: http://10.0.0.11:2380
+advertise-client-urls: http://10.0.0.11:2379
+listen-peer-urls: http://0.0.0.0:2380	
+listen-client-urls: http://10.0.0.11:2379
+``` 	 	
+ 	 					
+Create and edit /lib/systemd/system/etcd.service file
+
+```
+vim /lib/systemd/system/etcd.service	
+```
+ 	 	 	 	 					
+and put following 13 lines in it:	
+
+```
+[Unit]	 
+After=network.target
+Description=etcd - highly-available key value store	 	 	 	 	 					
+ 	 	 	 	 	 					
+[Service]	
+LimitNOFILE=65536	
+Restart=on-failure	
+Type=notify	
+ExecStart=/usr/bin/etcd --config-file /etc/etcd/etcd.conf.yml
+User=etcd
+ 	 	 	 	 	 					
+[Install]	 	 	 	 	 					
+WantedBy=multi-user.target
+``` 	 	 	 	 					
+Enable and start etcd Service:
+
+```
+systemctl enable etcd
+systemctl start etcd
+```
 
 f- Install and Configure Keystone - Identity Management on Controller		
 
