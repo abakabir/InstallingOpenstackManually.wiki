@@ -84,8 +84,8 @@ VirtualBox Network Name: NAT Network NatNetwork1
 ```
 
 ```
-Operating System										
-Name:  Ubuntu Server 16.04 LTS		
+Operating System	
+Name:  Ubuntu Server 16.04 LTS
 ```
 
 
