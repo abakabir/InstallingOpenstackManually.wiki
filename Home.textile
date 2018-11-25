@@ -351,13 +351,12 @@ apt install rabbitmq-server
 
 ```
 rabbitmqctl add_user openstack openstack	
-```								
-	 	 	 	 					
-- Configure permissions for openstack user:	
-
 ```
-rabbitmqctl set_permissions openstack ".*" ".*" ".*"
-```									
+
+- Configure permissions for openstack user:
+```
+rabbitmqctl set_permissions openstack ".*" ".*" ".*" 
+```
 
 d- Install and Configure Memcached on Controller
 
