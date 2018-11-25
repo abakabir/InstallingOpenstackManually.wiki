@@ -49,37 +49,36 @@ CIDR	     10.10.10.0/24                    DHCP Enabled
 ```
 
 ```
-Network Interfaces										
+Network Interfaces
+Interface: Adapter 1
+Network: Management
+OS Name: eth0
+Config Type: static
+IP Addr: 10.0.0.11
+Netmask: 255.255.255.0
+Gateway: 10.0.0.1
+DNS Server: 8.8.8.8
+VirtualBox Network Name: Host Only Adapter #2
 
-Interface: Adapter 1	  
-Network: Management	
-OS Name: eth0	      
-Config Type: static	      
-IP Addr: 10.0.0.11	
-Netmask: 255.255.255.0	
-Gateway: 10.0.0.1	    
-DNS Server: 8.8.8.8	     
-VirtualBox Network Name: Host Only Adapter #2	
-
-Interface: Adapter 2	  
-Network: Provider	
-OS Name: eth1	      
-Config Type: manual	      
-IP Addr: ---	
-Netmask: ---	
-Gateway: ---	    
-DNS Server: ---	     
+Interface: Adapter 2
+Network: Provider
+OS Name: eth1
+Config Type: manual
+IP Addr: ---
+Netmask: ---
+Gateway: ---
+DNS Server: ---
 VirtualBox Network Name: NAT Network ProviderNetwork1
 Promiscuous Mode: Allow All	
 
-Interface: Adapter 3	  
-Network: Internet	
-OS Name: wlan0	      
-Config Type: NetworkManager	      
-IP Addr: DHCP	
-Netmask: DHCP	
-Gateway: DHCP	    
-DNS Server: DHCP	     
+Interface: Adapter 3
+Network: Internet
+OS Name: wlan0
+Config Type: NetworkManager
+IP Addr: DHCP
+Netmask: DHCP
+Gateway: DHCP
+DNS Server: DHCP	
 VirtualBox Network Name: NAT Network NatNetwork1	
 ```
 
