@@ -340,6 +340,25 @@ mysql_secure_installation
 
 c- Install and Configure Message Queue - RabbitMQ on Controller
 
+- Install and Configure Packages:		
+
+```
+sudo su	 	 	 	 	 					
+apt install rabbitmq-server
+``` 	 	 	 					
+
+- Add openstack user:		
+
+```
+rabbitmqctl add_user openstack openstack	
+```								
+	 	 	 	 					
+- Configure permissions for openstack user:	
+
+```
+rabbitmqctl set_permissions openstack ".*" ".*" ".*"
+```									
+
 d- Install and Configure Memcached on Controller
 
 e- Install and Configure ETCD on Controller
