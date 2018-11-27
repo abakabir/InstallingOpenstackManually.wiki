@@ -464,6 +464,7 @@ GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'localhost' IDENTIFIED BY 'open
 GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'%' IDENTIFIED BY 'openstack';
 EXIT;
 ```
+
 Install and Configure Packages:
 Run these commands:
 
@@ -475,7 +476,7 @@ Install required packages + crudini to edit .conf files
 
 ```
 apt install keystone apache2 libapache2-mod-wsgi crudini -y
-``` 	
+```
 
 Configure Keystone database access, as set above
 
