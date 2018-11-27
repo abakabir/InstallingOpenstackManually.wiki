@@ -605,8 +605,10 @@ Verify User demo
 								
 Run following commands:
 
+```
 . demo-openrc
 openstack token issue
+```
 
 
 g- Install and Configure Glance - Image Service on Controller
