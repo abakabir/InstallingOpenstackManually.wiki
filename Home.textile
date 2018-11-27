@@ -3,7 +3,7 @@ Welcome to the InstallingOpenstackManually wiki!
 # 1- Infrastructure
 
 
-![Infra](https://github.com/abbakabir/InstallingOpenstackManually/blob/master/multinode1.png)
+!https://github.com/abbakabir/InstallingOpenstackManually/blob/master/multinode1.png(Infra)!
 
 HW Config:
 
