@@ -943,6 +943,170 @@ service nova-novncproxy restart
 ```
 
 Install and Configure Nova on Compute Node(s)
+
+
+Install Nova Compute Package
+
+Run following commands:
+
+```
+
+sudo su      
+apt update      
+apt install -y nova-compute crudini      
+```
+
+Configure RabbitMQ access
+
+Run following command:
+
+```
+
+crudini --set /etc/nova/nova.conf DEFAULT transport_url rabbit://openstack:openstack@controller       
+```
+Configure Identity Service access
+
+Run following commands:
+
+crudini --set /etc/nova/nova.conf api auth_strategy keystone      
+
+crudini --set /etc/nova/nova.conf keystone_auth auth_uri http://controller:5000      
+
+crudini --set /etc/nova/nova.conf keystone_auth auth_url http://controller:35357      
+
+crudini --set /etc/nova/nova.conf keystone_auth memcached_servers controller:11211      
+
+crudini --set /etc/nova/nova.conf keystone_auth auth_type password      
+
+crudini --set /etc/nova/nova.conf keystone_auth project_domain_name default      
+
+crudini --set /etc/nova/nova.conf keystone_auth user_domain_name default      
+
+crudini --set /etc/nova/nova.conf keystone_auth project_name service      
+
+crudini --set /etc/nova/nova.conf keystone_auth username nova      
+
+crudini --set /etc/nova/nova.conf keystone_auth password openstack      
+
+Configure support for Networking Service
+
+Run following commands:
+
+crudini --set /etc/nova/nova.conf DEFAULT my_ip 10.0.0.31       
+
+crudini --set /etc/nova/nova.conf DEFAULT use_neutron True       
+
+crudini --set /etc/nova/nova.conf DEFAULT firewall_driver nova.virt.firewall.NoopFirewallDriver       
+
+Configure vnc Remote Console access on Compute Node
+
+Run following commands:
+
+crudini --set /etc/nova/nova.conf vnc enabled True       
+
+crudini --set /etc/nova/nova.conf vnc vncserver_listen 0.0.0.0       
+
+crudini --set /etc/nova/nova.conf vnc vncserver_proxyclient_address 10.0.0.31       
+
+crudini --set /etc/nova/nova.conf vnc novncproxy_base_url http://10.0.0.11:6080/vnc_auto.html       
+
+Configure Glance location
+
+Run following command:
+
+crudini --set /etc/nova/nova.conf glance api_servers http://controller:9292      
+
+Configure Lock Path for Oslo Concurrency
+
+Run following command:
+
+crudini --set /etc/nova/nova.conf oslo_concurrency lock_path /var/lib/nova/tmp      
+
+
+Configure Placement API
+
+
+Run following commands:
+
+crudini --set /etc/nova/nova.conf placement os_region_name RegionOne      
+
+
+crudini --set /etc/nova/nova.conf placement project_domain_name Default      
+
+
+crudini --set /etc/nova/nova.conf placement project_name service      
+
+
+crudini --set /etc/nova/nova.conf placement auth_type password      
+
+crudini --set /etc/nova/nova.conf placement user_domain_name Default      
+
+
+crudini --set /etc/nova/nova.conf placement auth_url http://controller:35357/v3      
+
+
+crudini --set /etc/nova/nova.conf placement username placement      
+
+crudini --set /etc/nova/nova.conf placement password openstack      
+
+Remove log_dir parameter in DEFAULT section
+
+Run following command:
+
+crudini --del /etc/nova/nova.conf DEFAULT log_dir      
+
+
+`Set-up #1 - Virtual Machines: use QEMU Emulator
+
+
+Run following command:
+
+
+crudini --set /etc/nova/nova-compute.conf libvirt virt_type qemu      
+
+
+Set-up #2 - Bare Metal Hosts: use KVM
+
+Verify Compute Host Capabilities
+
+Run following commands:
+
+sudo su      
+
+kvm-ok      
+
+uname -m      
+
+
+Install KVM & Utilities
+
+Run following command:
+
+apt-get install -y qemu-kvm libvirt-bin bridge-utils      
+
+Verify KVM Installation
+
+
+Run following command:
+
+virsh list --all      
+
+
+Run following command:
+
+
+crudini --set /etc/nova/nova-compute.conf libvirt virt_type kvm      
+
+Restart Nova Compute service       
+
+Run following command:       
+
+
+service nova-compute restart       
+
+Discover Compute Node on Controller Node
+
+
 Discover Compute Nodes
 Run following command:
 
