@@ -450,7 +450,157 @@ systemctl enable etcd
 systemctl start etcd
 ```
 
-f- Install and Configure Keystone - Identity Management on Controller		
+f- Install and Configure Keystone - Identity Management on Controller
+
+Configure SQL Database for Keystone:										
+Run these commands:
+
+```
+sudo su	 	 	 	 	 	 	 			
+mysql	 	 	 	 	 	 	 			
+CREATE DATABASE keystone;	 	 	 	 	 	 	 			
+GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'localhost' IDENTIFIED BY 'openstack';	
+GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'%' IDENTIFIED BY 'openstack';
+EXIT;
+```
+Install and Configure Packages:										
+Run these commands:
+
+```									
+sudo su
+``` 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 
+Install required packages + crudini to edit .conf files
+
+```										
+apt install keystone apache2 libapache2-mod-wsgi crudini -y
+```	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 
+Configure Keystone database access, as set above
+
+```										
+crudini --set /etc/keystone/keystone.conf database connection mysql+pymysql://keystone:openstack@controller/keystone
+```	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 
+Set Fernet Token Provider										
+
+```
+crudini --set /etc/keystone/keystone.conf token provider fernet
+```	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 
+Populate Identity Service Database
+										
+```
+su -s /bin/sh -c "keystone-manage db_sync" keystone	
+``` 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 
+Initialize Fernet Repositories
+
+```										
+keystone-manage fernet_setup --keystone-user keystone --keystone-group keystone 	
+keystone-manage credential_setup --keystone-user keystone --keystone-group keystone
+```
+
+Bootstrap Identity Service		
+								
+```
+keystone-manage bootstrap --bootstrap-password openstack --bootstrap-admin-url http://controller:35357/v3/ --bootstrap-internal-url http://controller:5000/v3/ --bootstrap-public-url http://controller:5000/v3/ --bootstrap-region-id RegionOne
+```	 	 	 	 	 	 	 	 	 	 	 	 
+
+Configure Apache Server:										
+
+Edit /etc/apache2/apache2.conf and add following line:
+
+```
+ServerName controller
+```
+								
+Restart the apache2 service
+
+```									
+service apache2 restart
+```
+										
+Configure OpenStack Client Environment Scripts
+
+Create admin-openrc Script (in Primary User's Home Directory, for example)
+
+Insert following lines:										
+
+```
+export OS_PROJECT_DOMAIN_NAME=Default	 	 	 	 	 					
+export OS_USER_DOMAIN_NAME=Default	 	 	 	 	 					
+export OS_PROJECT_NAME=admin	 	 	 	 	 					
+export OS_USERNAME=admin	 	 	 	 	 					
+export OS_PASSWORD=openstack	 	 	 	 	 					
+export OS_AUTH_URL=http://controller:35357/v3
+export OS_IDENTITY_API_VERSION=3	 	 	 	 	 					
+export OS_IMAGE_API_VERSION=2
+```
+ 	 	 	 					
+Create demo-openrc Script									
+
+Insert following lines:										
+
+```
+export OS_PROJECT_DOMAIN_NAME=Default	 	 	 	 	 					
+export OS_USER_DOMAIN_NAME=Default	 	 	 	 	 					
+export OS_PROJECT_NAME=demo	 	 	 	 	 					
+export OS_USERNAME=demo	 	 	 	 	 					
+export OS_PASSWORD=openstack	 	 	 	 	 					
+export OS_AUTH_URL=http://controller:5000/v3
+export OS_IDENTITY_API_VERSION=3	 	 	 	 	 					
+export OS_IMAGE_API_VERSION=2
+```
+ 	 	 	 					
+Verify Keystone operation
+Run following commands:										
+
+```
+. admin-openrc	 	 	 	 	 					
+openstack token issue
+```
+									
+Create Projects, Users and Roles	
+								
+Run following commands:										
+
+```
+. admin-openrc
+```
+ 	 	 	 	 				
+Create a service Project	
+
+```								
+openstack project create --domain default --description "Service Project" service
+```
+
+Create a demo Project
+
+```									
+openstack project create --domain default --description "Demo Project" demo
+```
+
+Create a demo User
+
+```							
+openstack user create --domain default --password openstack demo	
+```
+
+Create a user Role
+
+```									
+openstack role create user
+```
+ 	 	 	 	 	 				
+Add the user role to User demo in Project demo
+
+```
+openstack role add --project demo --user demo user
+```
+
+Verify User demo	
+								
+Run following commands:
+
+. demo-openrc
+openstack token issue
+
 
 g- Install and Configure Glance - Image Service on Controller
 
