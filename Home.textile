@@ -401,9 +401,9 @@ cp /tmp/etcd/etcdctl /usr/bin/etcdctl
 ```
 
 Create and edit the /etc/etcd/etcd.conf.yml file	
-```
+
 vim /etc/etcd/etcd.conf.yml
-```
+
 and put following 9 lines in it:	
 
 ```
@@ -416,13 +416,11 @@ initial-advertise-peer-urls: http://10.0.0.11:2380
 advertise-client-urls: http://10.0.0.11:2379
 listen-peer-urls: http://0.0.0.0:2380	
 listen-client-urls: http://10.0.0.11:2379
-``` 	 	
- 	 					
+```
+
 Create and edit /lib/systemd/system/etcd.service file
 
-```
 vim /lib/systemd/system/etcd.service	
-```
  	 	 	 	 					
 and put following 13 lines in it:	
 
@@ -440,7 +438,7 @@ User=etcd
  	 	 	 	 	 					
 [Install]	 	 	 	 	 					
 WantedBy=multi-user.target
-``` 	 	 	 	 					
+```
 Enable and start etcd Service:
 
 ```
