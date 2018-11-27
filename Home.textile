@@ -613,6 +613,136 @@ openstack token issue
 
 g- Install and Configure Glance - Image Service on Controller
 
+Configure SQL Database for Glance
+
+Run following commands:
+
+```
+sudo su       
+mysql       
+CREATE DATABASE glance;       
+GRANT ALL PRIVILEGES ON glance.* TO 'glance'@'localhost' IDENTIFIED BY 'openstack';       
+GRANT ALL PRIVILEGES ON glance.* TO 'glance'@'%' IDENTIFIED BY 'openstack';       
+EXIT;
+```
+    
+Create glance User
+
+```
+. admin-openrc       
+openstack user create --domain default --password openstack glance 
+```
+      
+Add admin role to User glance in Project service
+
+```
+openstack role add --project service --user glance admin 
+```
+     
+Create glance Service
+
+```
+openstack service create --name glance --description "OpenStack Image" image
+```
+       
+Create glance Service Endpoints
+
+```
+openstack endpoint create --region RegionOne image public http://controller:9292       
+openstack endpoint create --region RegionOne image internal http://controller:9292       
+openstack endpoint create --region RegionOne image admin http://controller:9292 
+```
+     
+Install and Configure Packages
+Run following commands:
+
+```
+apt update -y       
+apt install glance -y
+```
+    
+Configure /etc/glance/glance-api.conf Parameters
+Run following commands:
+
+Configure database access for glance
+
+```
+crudini --set /etc/glance/glance-api.conf database connection mysql+pymysql://glance:openstack@controller/glance
+```         
+Configure Identity Service access
+
+```
+crudini --set /etc/glance/glance-api.conf keystone_authtoken auth_uri http://controller:5000         
+crudini --set /etc/glance/glance-api.conf keystone_authtoken auth_url http://controller:35357         
+crudini --set /etc/glance/glance-api.conf keystone_authtoken memcached_servers controller:11211         
+crudini --set /etc/glance/glance-api.conf keystone_authtoken auth_type password         
+crudini --set /etc/glance/glance-api.conf keystone_authtoken project_domain_name default         
+crudini --set /etc/glance/glance-api.conf keystone_authtoken user_domain_name default         
+crudini --set /etc/glance/glance-api.conf keystone_authtoken project_name service         
+crudini --set /etc/glance/glance-api.conf keystone_authtoken username glance         
+crudini --set /etc/glance/glance-api.conf keystone_authtoken password openstack         
+crudini --set /etc/glance/glance-api.conf paste_deploy flavor keystone
+```
+        
+Configure Glance to store Images on Local Filesystem
+
+```
+crudini --set /etc/glance/glance-api.conf glance_store stores "file,http"         
+crudini --set /etc/glance/glance-api.conf glance_store default_store file         
+crudini --set /etc/glance/glance-api.conf glance_store filesystem_store_datadir /var/lib/glance/images/ 
+```
+       
+Configure /etc/glance/glance-registry.conf Parameters
+
+Run following commands:
+
+Configure database access for glance
+
+```
+crudini --set /etc/glance/glance-registry.conf database connection mysql+pymysql://glance:openstack@controller/glance
+```
+Configure Identity Service access
+
+```
+crudini --set /etc/glance/glance-registry.conf keystone_authtoken auth_uri http://controller:5000         
+crudini --set /etc/glance/glance-registry.conf keystone_authtoken auth_url http://controller:35357         
+crudini --set /etc/glance/glance-registry.conf keystone_authtoken memcached_servers controller:11211         
+crudini --set /etc/glance/glance-registry.conf keystone_authtoken auth_type password         
+crudini --set /etc/glance/glance-registry.conf keystone_authtoken project_domain_name default         
+crudini --set /etc/glance/glance-registry.conf keystone_authtoken user_domain_name default         
+crudini --set /etc/glance/glance-registry.conf keystone_authtoken project_name service         
+crudini --set /etc/glance/glance-registry.conf keystone_authtoken username glance         
+crudini --set /etc/glance/glance-registry.conf keystone_authtoken password openstack         
+crudini --set /etc/glance/glance-registry.conf paste_deploy flavor keystone
+```
+
+         
+Populate the Image Service Database
+Run following commands:
+
+```
+su -s /bin/sh -c "glance-manage db_sync" glance
+```
+      
+Restart glance Services
+
+```
+service glance-registry restart         
+service glance-api restart 
+```
+       
+Verify Glance Operation
+Run following commands:
+
+```
+. admin-openrc          
+wget http://download.cirros-cloud.net/0.3.5/cirros-0.3.5-x86_64-disk.img          
+openstack image create cirros3.5 --file cirros-0.3.5-x86_64-disk.img --disk-format qcow2 --container-format bare --public          
+openstack image list
+```        
+
+Download Cloud Images: "https://docs.openstack.org/image-guide/obtain-images.html":https://docs.openstack.org/image-guide/obtain-images.html
+
 h- Install and Configure Nova (Compute Service) on Controller and Compute1
 
 i- Install and Configure Neutron (Network Service) on Controller Node and Compute1
