@@ -361,7 +361,7 @@ d- Install and Configure Memcached on Controller
 
 Install and Configure Packages:		
 
-```								
+```
 sudo su	 	 	 	 	 					
 apt install memcached python-memcache	
 ```
@@ -369,12 +369,11 @@ Edit /etc/memcached.conf to define IP address:
 
 ```
 -l 10.0.0.11
-```				
-									
-Restart Memcached Service:										
+```
+Restart Memcached Service:
 
 ```
-service memcached restart	 	 
+service memcached restart
 ```
 
 e- Install and Configure ETCD on Controller
