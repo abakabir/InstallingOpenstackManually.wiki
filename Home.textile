@@ -135,7 +135,7 @@ storage1        shaka	       openstack
 ```
 
 Référence Guide : 
-- https://docs.openstack.org/install-guide/
+- "Installation Guide":https://docs.openstack.org/install-guide/
 
 
 ```
