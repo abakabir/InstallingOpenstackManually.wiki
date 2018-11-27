@@ -134,6 +134,10 @@ compute1        shaka	       openstack
 storage1        shaka	       openstack	
 ```
 
+Référence Guide : 
+- https://docs.openstack.org/install-guide/
+
+
 ```
 
 Default Ports								
