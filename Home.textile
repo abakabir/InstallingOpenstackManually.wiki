@@ -1395,6 +1395,90 @@ openstack network agent list
 
 j- Install and Configure Cinder - Block Storage Service on storage1 and Controller Nodes
 
+Install Block Storage Service on Storage Node
+
+Install Supporting Packages										
+
+Run following commands:										
+
+```
+sudo su	 	 	 	 	 	 	 	 		
+apt update	 	 	 	 	 	 	 	 		
+apt install -y lvm2 thin-provisioning-tools crudini 
+```
+
+Verify sdb Disk	 	 	 	 	 	 	 	 		
+
+Run following command:	 	 	 	 	 	 	 	 		
+ 	 	 	 	 	 	 	 	 		
+```
+fdisk -l	 	 	 	 	 	 	 	 		
+```
+
+Create LVM Physical Volume /dev/sdb										
+
+Run following command:										
+```
+pvcreate /dev/sdb	 	 	 	 	 	 	 	 		
+```
+
+Create LVM Volume Group "cinder-volumes"										
+
+Run following command:										
+```
+vgcreate cinder-volumes /dev/sdb	 	 	 	 	 	 	 	 		
+```
+
+Edit LVM Configuration File /etc/lvm/lvm.conf to include following line in devices section		
+
+```
+filter = [ "a/sda/", "a/sdb/", "r/.*/"]	 	 	 	 	 	 	 	 		
+```
+
+Install Cinder Packages										
+
+Run following command:										
+```
+apt install -y cinder-volume	 	 	 	 	 	 	 	 		
+```
+
+Configure Database and RabbitMQ Access										
+Run following commands:										
+```crudini --set /etc/cinder/cinder.conf database connection mysql+pymysql://cinder:openstack@controller/cinder	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf DEFAULT transport_url rabbit://openstack:openstack@controller	 	 	 	 	 	 	 	 		
+Configure Identity Service Access										
+Run following commands:										
+crudini --set /etc/cinder/cinder.conf DEFAULT auth_strategy keystone	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf keystone_authtoken auth_uri = http://controller:5000	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf keystone_authtoken auth_url http://controller:35357	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf keystone_authtoken memcached_servers controller:11211	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf keystone_authtoken auth_type password	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf keystone_authtoken project_domain_name default	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf keystone_authtoken user_domain_name default	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf keystone_authtoken project_name service	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf keystone_authtoken username cinder	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf keystone_authtoken password openstack	 	 	 	 	 	 	 	 		
+Configure my_ip Parameter										
+Run following command:										
+crudini --set /etc/cinder/cinder.conf DEFAULT my_ip 10.0.0.41	 	 	 	 	 	 	 	 		
+Configure LVM Backend										
+Run following commands:										
+crudini --set /etc/cinder/cinder.conf lvm volume_driver cinder.volume.drivers.lvm.LVMVolumeDriver	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf lvm volume_group cinder-volumes	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf lvm iscsi_protocol iscsi	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf lvm iscsi_helper tgtadm	 	 	 	 	 	 	 	 		
+Enable LVM Backend										
+Run following command:										
+crudini --set /etc/cinder/cinder.conf DEFAULT enabled_backends lvm	 	 	 	 	 	 	 	 		
+Configure Location of Image Service and Lock Path										
+Run following commands:										
+crudini --set /etc/cinder/cinder.conf DEFAULT glance_api_servers http://controller:9292	 	 	 	 	 	 	 	 		
+crudini --set /etc/cinder/cinder.conf oslo_concurrency lock_path /var/lib/cinder/tmp	 	 	 	 	 	 	 	 		
+Restart Services										
+Run following commands:										
+service tgt restart	 	 	 	 	 	 	 	 		
+service cinder-volume restart	 	 	 
+
 h- Install and Configure Horizon Dashboard on Controller
 
 			
