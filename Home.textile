@@ -1206,79 +1206,20 @@ crudini --set /etc/neutron/plugins/ml2/ml2_conf.ini ml2_type_flat flat_networks 
 Configure VXLAN Network Identifier Range for Self-service Networks
 ```
 crudini --set /etc/neutron/plugins/ml2/ml2_conf.ini ml2_type_vxlan vni_ranges 1:1000        
-```Enable ipset to increase efficiency of Security Group Rules
-
-
-
-
-
-
-
-
-
-
+```
+Enable ipset to increase efficiency of Security Group Rules
+```
 crudini --set /etc/neutron/plugins/ml2/ml2_conf.ini securitygroup enable_ipset true        
-
-
-
-
-
-
-
-
-
-
-
-
-
+```
 
 Configure the Linux Bridge Agent
 
-
-
-
-
-
-
-
-
-
 Run following commands:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Configure provider Virtual Network mapping to Physical Interface
-
-
-
-
-
-
-
-
-
-
-crudini --set /etc/neutron/plugins/ml2/linuxbridge_agent.ini linux_bridge physical_interface_mappings provider:eth1              
-# Enable VXLAN for Self-service Networks, configure IP address of the Management Interface handling VXLAN traffic
+Configure provider Virtual Network mapping to Physical Interface
+```
+crudini --set /etc/neutron/plugins/ml2/linuxbridge_agent.ini linux_bridge physical_interface_mappings provider:eth1
+```Enable VXLAN for Self-service Networks, configure IP address of the Management Interface handling VXLAN traffic
 
 
 
