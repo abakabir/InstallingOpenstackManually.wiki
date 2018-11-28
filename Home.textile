@@ -1219,148 +1219,36 @@ Run following commands:
 Configure provider Virtual Network mapping to Physical Interface
 ```
 crudini --set /etc/neutron/plugins/ml2/linuxbridge_agent.ini linux_bridge physical_interface_mappings provider:eth1
-```Enable VXLAN for Self-service Networks, configure IP address of the Management Interface handling VXLAN traffic
-
-
-
-
-
-
-
-
-
-
+```
+Enable VXLAN for Self-service Networks, configure IP address of the Management Interface handling VXLAN traffic
+```
 crudini --set /etc/neutron/plugins/ml2/linuxbridge_agent.ini vxlan enable_vxlan true              
 crudini --set /etc/neutron/plugins/ml2/linuxbridge_agent.ini vxlan local_ip 10.0.0.11              
 crudini --set /etc/neutron/plugins/ml2/linuxbridge_agent.ini vxlan l2_population true              
-# Enable security groups and configure the Linux bridge iptables firewall driver
-
-
-
-
-
-
-
-
-
-
+```
+Enable security groups and configure the Linux bridge iptables firewall driver
+```
 crudini --set /etc/neutron/plugins/ml2/linuxbridge_agent.ini securitygroup enable_security_group true              
 crudini --set /etc/neutron/plugins/ml2/linuxbridge_agent.ini securitygroup firewall_driver neutron.agent.linux.iptables_firewall.IptablesFirewallDriver              
-
-
-
-
-
-
-
-
-
-
-
+```
 
 Configure the Layer-3 Agent
 
-
-
-
-
-
-
-
-
-
 Run following command:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+```
 crudini --set /etc/neutron/l3_agent.ini DEFAULT interface_driver linuxbridge        
-
-
-
-
-
-
-
-
-
-
-
-
-
+```
 
 Configure the DHCP Agent
 
-
-
-
-
-
-
-
-
-
 Run following commands:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+```
 crudini --set /etc/neutron/dhcp_agent.ini DEFAULT interface_driver linuxbridge        
-
-
 crudini --set /etc/neutron/dhcp_agent.ini DEFAULT dhcp_driver neutron.agent.linux.dhcp.Dnsmasq        
-
-
-crudini --set /etc/neutron/dhcp_agent.ini DEFAULT enable_isolated_metadata true        
-
-
-
-
-
-
-
-
-
-
-
-
-
+crudini --set /etc/neutron/dhcp_agent.ini DEFAULT enable_isolated_metadata true      
+```
 
 Configure Metadata Agent
 
